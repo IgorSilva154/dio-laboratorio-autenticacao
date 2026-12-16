@@ -18,9 +18,11 @@ Usei três cenários:
 
 Durante a preparação, percebi que meu computador não tem recursos suficientes para manter uma máquina virtual com Kali Linux em funcionamento e realizar os testes com o Medusa. Para não deixar de estudar o conteúdo, adaptei a atividade e montei um simulador HTTP em Python, executado diretamente no computador, sem precisar de uma VM.
 
-Com essa alternativa, consegui demonstrar três conceitos do desafio: tentativa de senhas de uma lista, password spraying e bloqueio após falhas consecutivas. Usei somente contas e senhas fictícias, e o serviço escuta exclusivamente em `127.0.0.1`.
+Fiz essa adaptação com apoio de inteligência artificial, que me ajudou a estruturar o simulador, preparar os cenários e revisar os registros dos testes. A ideia foi reproduzir, de forma didática, a lógica dos cenários propostos no desafio: tentativa de várias senhas para uma conta (brute force), teste de uma mesma senha em várias contas (password spraying) e bloqueio após falhas consecutivas. Depois, o próprio script executa as requisições contra o serviço local e registra as respostas recebidas.
 
-Essa adaptação tem uma limitação: não substitui os testes originais com Medusa nos serviços FTP e SMB, nem o teste de formulário no DVWA. Não vou apresentar esses testes como realizados, porque não foram executados neste ambiente. Deixei os resultados do simulador e os horários registrados na pasta `results/`. Expliquei a decisão com mais detalhes em [`docs/justificativa-da-adaptacao.md`](docs/justificativa-da-adaptacao.md).
+Usei somente contas e senhas fictícias, e o serviço escuta exclusivamente em `127.0.0.1`. Essa simulação reproduz os conceitos e o fluxo de tentativas, mas não é tecnicamente igual a executar o Medusa contra FTP, SMB ou o formulário do DVWA. Esses serviços não foram testados neste ambiente.
+
+Deixei os resultados do simulador e os horários registrados na pasta `results/`. Expliquei a decisão e os limites da adaptação com mais detalhes em [`docs/justificativa-da-adaptacao.md`](docs/justificativa-da-adaptacao.md).
 
 ## Como executar
 
