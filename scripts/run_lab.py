@@ -12,8 +12,8 @@ import json
 import platform
 import sys
 import threading
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timezone, timedelta
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
@@ -135,7 +135,12 @@ def post_login(base_url: str, username: str, password: str) -> tuple[int, str]:
 def timestamp_pair() -> tuple[str, str]:
     """Return the current time in Sao Paulo and UTC, both with explicit offsets."""
     instant = datetime.now(timezone.utc)
-    local = instant.astimezone(ZoneInfo("America/Sao_Paulo"))
+    try:
+        local = instant.astimezone(ZoneInfo("America/Sao_Paulo"))
+    except ZoneInfoNotFoundError:
+        # Windows may not include the IANA timezone database by default.
+        # Sao Paulo currently uses UTC-03:00; use that offset if zone data is absent.
+        local = instant.astimezone(timezone(timedelta(hours=-3)))
     return local.isoformat(timespec="seconds"), instant.isoformat(timespec="seconds")
 
 
