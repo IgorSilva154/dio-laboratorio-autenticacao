@@ -1,13 +1,22 @@
 {
-  "generated_at_local": "2026-12-16T09:45:22-03:00",
+  "generated_at_local": "2026-12-16T10:23:06-03:00",
   "timezone": "America/Sao_Paulo",
-  "generated_at_utc": "2026-12-16T12:45:22+00:00",
+  "generated_at_utc": "2026-12-16T13:23:06+00:00",
   "execution_environment": "Simulador HTTP local feito com a biblioteca padrao do Python",
-  "host_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
-  "python_version": "3.13.5",
+  "host_platform": "Windows-11-10.0.26300-SP0",
+  "python_version": "3.15.3",
   "target": "127.0.0.1 only; loopback interface; ephemeral local port",
-  "real_protocols_tested": ["HTTP local simulator"],
-  "not_tested": ["FTP", "SMB", "DVWA", "Kali Linux", "Medusa", "Metasploitable 2"],
+  "real_protocols_tested": [
+    "HTTP local simulator"
+  ],
+  "not_tested": [
+    "FTP",
+    "SMB",
+    "DVWA",
+    "Kali Linux",
+    "Medusa",
+    "Metasploitable 2"
+  ],
   "attempts_total": 12,
   "scenarios": [
     {
@@ -21,14 +30,21 @@
     {
       "scenario": "password_spraying_simulado",
       "attempts": 4,
-      "successful_accounts": ["bruno"],
+      "successful_accounts": [
+        "bruno"
+      ],
       "success_count": 1,
       "interpretation": "Uma mesma senha de laboratorio foi testada em varias contas."
     },
     {
       "scenario": "bloqueio_defensivo",
       "attempts": 4,
-      "http_status_sequence": [401, 401, 423, 423],
+      "http_status_sequence": [
+        401,
+        401,
+        423,
+        423
+      ],
       "account_locked": true,
       "interpretation": "O simulador bloqueou a conta ao atingir o limite de falhas."
     }
