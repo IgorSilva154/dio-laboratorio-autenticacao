@@ -1,0 +1,5 @@
+# Contas ficticias do simulador local
+ana
+bruno
+carla
+davi
