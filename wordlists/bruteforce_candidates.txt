@@ -1,0 +1,5 @@
+# Senhas artificiais para o simulador local. Nenhuma credencial real.
+123456
+password
+admin123
+LabOnly!2026
