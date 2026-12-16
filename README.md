@@ -14,6 +14,14 @@ Usei três cenários:
 
 > **Importante sobre o escopo:** esta execução foi feita com Python e um simulador HTTP local. Não executei Kali Linux, Medusa, Metasploitable 2, DVWA, FTP ou SMB. Portanto, os resultados abaixo são reais para o simulador deste projeto, mas não comprovam testes nesses serviços. O desafio da DIO permite adaptações; se a avaliação exigir especificamente Medusa/FTP/SMB/DVWA, será necessário complementar com uma execução nesse laboratório.
 
+## Por que adaptei o desafio
+
+Durante a preparação, percebi que meu computador não tem recursos suficientes para manter uma máquina virtual com Kali Linux em funcionamento e realizar os testes com o Medusa. Para não deixar de estudar o conteúdo, adaptei a atividade e montei um simulador HTTP em Python, executado diretamente no computador, sem precisar de uma VM.
+
+Com essa alternativa, consegui demonstrar três conceitos do desafio: tentativa de senhas de uma lista, password spraying e bloqueio após falhas consecutivas. Usei somente contas e senhas fictícias, e o serviço escuta exclusivamente em `127.0.0.1`.
+
+Essa adaptação tem uma limitação: não substitui os testes originais com Medusa nos serviços FTP e SMB, nem o teste de formulário no DVWA. Não vou apresentar esses testes como realizados, porque não foram executados neste ambiente. Deixei os resultados do simulador e os horários registrados na pasta `results/`.
+
 ## Como executar
 
 Requisito: Python 3.10 ou superior. Não precisa instalar bibliotecas externas.
