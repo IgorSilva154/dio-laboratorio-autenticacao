@@ -1,9 +1,9 @@
 RELATORIO DE EXECUCAO - LABORATORIO LOCAL DE AUTENTICACAO
-Data/hora local (America/Sao_Paulo): 2026-12-16T09:45:22-03:00
-Data/hora UTC: 2026-12-16T12:45:22+00:00
+Data/hora local (America/Sao_Paulo): 2026-12-16T10:23:06-03:00
+Data/hora UTC: 2026-12-16T13:23:06+00:00
 Alvo: 127.0.0.1 (loopback; porta local efemera)
-Ambiente: Linux-6.18.64-x86_64-with-glibc2.41
-Python: 3.13.5
+Ambiente: Windows-11-10.0.26300-SP0
+Python: 3.15.3
 Ferramenta: script Python com biblioteca padrao (urllib/http.server)
 
 CENARIO 1 - TESTE DE LISTA DE SENHAS (SIMULADO)
