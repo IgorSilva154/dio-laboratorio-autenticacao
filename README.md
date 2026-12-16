@@ -20,7 +20,7 @@ Durante a preparação, percebi que meu computador não tem recursos suficientes
 
 Com essa alternativa, consegui demonstrar três conceitos do desafio: tentativa de senhas de uma lista, password spraying e bloqueio após falhas consecutivas. Usei somente contas e senhas fictícias, e o serviço escuta exclusivamente em `127.0.0.1`.
 
-Essa adaptação tem uma limitação: não substitui os testes originais com Medusa nos serviços FTP e SMB, nem o teste de formulário no DVWA. Não vou apresentar esses testes como realizados, porque não foram executados neste ambiente. Deixei os resultados do simulador e os horários registrados na pasta `results/`.
+Essa adaptação tem uma limitação: não substitui os testes originais com Medusa nos serviços FTP e SMB, nem o teste de formulário no DVWA. Não vou apresentar esses testes como realizados, porque não foram executados neste ambiente. Deixei os resultados do simulador e os horários registrados na pasta `results/`. Expliquei a decisão com mais detalhes em [`docs/justificativa-da-adaptacao.md`](docs/justificativa-da-adaptacao.md).
 
 ## Como executar
 
@@ -52,7 +52,7 @@ Os relatórios registram o horário local de São Paulo (`America/Sao_Paulo`, UT
 | Password spraying | Uma senha foi testada em quatro contas; `bruno` aceitou a senha fictícia |
 | Bloqueio | As respostas foram `401, 401, 423, 423`; a conta ficou bloqueada após três falhas |
 
-Os números podem ser conferidos em `results/attempts.csv`. O resumo está em `results/summary.json` e a saída em texto está em `results/execution_report.txt`. Ao rodar o script novamente, os arquivos são atualizados com a nova data e hora.
+Os números podem ser conferidos em `results/attempts.csv`. O resumo está em `results/summary.json` e a saída em texto está em `results/execution_report.txt`. Esses arquivos são os registros da execução disponível. Ao rodar o script novamente, os arquivos são atualizados com a nova data e hora. Não incluí captura de tela do Kali/Medusa porque essa VM não foi executada; preferi manter somente evidências correspondentes ao que foi feito.
 
 ## O que observei
 
@@ -83,6 +83,7 @@ Um bloqueio muito rígido também pode ser usado para causar indisponibilidade d
 ├── README.md
 ├── docs/
 │   ├── achados-e-mitigacoes.md
+│   ├── justificativa-da-adaptacao.md
 │   └── referencia-medusa.md
 ├── results/
 │   ├── attempts.csv
