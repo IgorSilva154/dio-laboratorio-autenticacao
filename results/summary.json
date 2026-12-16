@@ -1,0 +1,50 @@
+{
+  "generated_at_local": "2026-12-16T08:53:02-03:00",
+  "timezone": "America/Sao_Paulo",
+  "generated_at_utc": "2026-12-16T11:53:02+00:00",
+  "execution_environment": "Simulador HTTP local feito com a biblioteca padrao do Python",
+  "host_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "target": "127.0.0.1 only; loopback interface; ephemeral local port",
+  "real_protocols_tested": [
+    "HTTP local simulator"
+  ],
+  "not_tested": [
+    "FTP",
+    "SMB",
+    "DVWA",
+    "Kali Linux",
+    "Medusa",
+    "Metasploitable 2"
+  ],
+  "attempts_total": 12,
+  "scenarios": [
+    {
+      "scenario": "brute_force_simulado",
+      "attempts": 4,
+      "success": true,
+      "successful_attempt_number": 4
+    },
+    {
+      "scenario": "password_spraying_simulado",
+      "attempts": 4,
+      "successful_accounts": [
+        "bruno"
+      ],
+      "success_count": 1
+    },
+    {
+      "scenario": "bloqueio_defensivo",
+      "attempts": 4,
+      "http_status_sequence": [
+        401,
+        401,
+        423,
+        423
+      ],
+      "account_locked": true
+    }
+  ],
+  "validation": "PASS - assertions matched the observed HTTP responses",
+  "limitations": "Results are real for this local simulator only and must not be described as Medusa/FTP/SMB/DVWA results."
+}
