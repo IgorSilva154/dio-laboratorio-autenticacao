@@ -1,0 +1,13 @@
+timestamp_local,timestamp_utc,scenario,username,candidate_number,http_status,result
+2026-12-16T08:53:00-03:00,2026-12-16T11:53:00+00:00,brute_force_simulado,ana,1,401,invalid_credentials
+2026-12-16T08:53:00-03:00,2026-12-16T11:53:00+00:00,brute_force_simulado,ana,2,401,invalid_credentials
+2026-12-16T08:53:00-03:00,2026-12-16T11:53:00+00:00,brute_force_simulado,ana,3,401,invalid_credentials
+2026-12-16T08:53:00-03:00,2026-12-16T11:53:00+00:00,brute_force_simulado,ana,4,200,authenticated
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,password_spraying_simulado,ana,1,401,invalid_credentials
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,password_spraying_simulado,bruno,2,200,authenticated
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,password_spraying_simulado,carla,3,401,invalid_credentials
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,password_spraying_simulado,davi,4,401,invalid_credentials
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,bloqueio_defensivo,carla,1,401,invalid_credentials
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,bloqueio_defensivo,carla,2,401,invalid_credentials
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,bloqueio_defensivo,carla,3,423,locked
+2026-12-16T08:53:01-03:00,2026-12-16T11:53:01+00:00,bloqueio_defensivo,carla,4,423,locked
