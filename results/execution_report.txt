@@ -1,0 +1,24 @@
+RELATORIO DE EXECUCAO - LABORATORIO LOCAL DE AUTENTICACAO
+Data/hora local (America/Sao_Paulo): 2026-12-16T08:53:02-03:00
+Data/hora UTC: 2026-12-16T11:53:02+00:00
+Alvo: 127.0.0.1 (loopback; porta local efemera)
+Ambiente: Linux-6.18.64-x86_64-with-glibc2.41
+Python: 3.13.5
+Ferramenta: script Python com biblioteca padrao (urllib/http.server)
+
+CENARIO 1 - TESTE DE LISTA DE SENHAS (SIMULADO)
+Tentativas realizadas: 4
+Credencial de laboratorio encontrada: SIM
+Numero da tentativa bem-sucedida: 4
+
+CENARIO 2 - PASSWORD SPRAYING (SIMULADO)
+Contas testadas: 4
+Autenticacoes aceitas: 1
+Conta(s) de laboratorio: bruno
+
+CENARIO 3 - CONTROLE DEFENSIVO (BLOQUEIO)
+Codigos HTTP observados: [401, 401, 423, 423]
+Conta bloqueada: SIM
+
+VALIDACAO: PASS - os resultados observados corresponderam aos cenarios programados.
+LIMITACAO: esta execucao usa um simulador HTTP local. Nao testa FTP, SMB, DVWA, Kali ou Medusa.
