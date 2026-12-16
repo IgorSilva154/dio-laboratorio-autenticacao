@@ -1,70 +1,105 @@
-# Laboratório de testes de autenticação
+# Testes de autenticação e força bruta — laboratório local
 
-Projeto desenvolvido como atividade prática de estudos em segurança da informação, com foco em tentativas automatizadas de autenticação, brute force, password spraying e medidas de proteção.
+Este repositório reúne um exercício simples sobre força bruta, password spraying e bloqueio de tentativas. A ideia foi reproduzir o comportamento de um formulário de login em um ambiente que não encosta em máquinas ou serviços externos.
 
-## Sobre o projeto
+## O que foi feito
 
-A proposta é entender como tentativas repetidas de autenticação podem comprometer contas com senhas fracas e como controles simples podem reduzir esse risco.
+Foi escrito um pequeno servidor HTTP em Python que fica escutando somente em `127.0.0.1`. O próprio script faz as requisições de login e grava o que recebeu em arquivos CSV, JSON e TXT.
 
-**Importante sobre o escopo:** este repositório contém uma simulação local em Python, executada contra um serviço HTTP de teste em `127.0.0.1`. Não foi realizado pentest contra FTP, SMB, DVWA ou Metasploitable 2, e os resultados deste projeto não devem ser interpretados como saída do Medusa. A ferramenta Medusa é abordada como referência de estudo, mas não foi utilizada nesta execução.
+Usei três cenários:
 
-## Ambiente utilizado
+1. **Lista de senhas:** testar uma lista pequena contra uma conta fictícia.
+2. **Password spraying:** testar uma única senha fictícia em quatro contas de laboratório.
+3. **Proteção por tentativas:** observar o que acontece quando a conta é bloqueada depois de três falhas seguidas.
 
-- Python 3
-- Serviço HTTP de laboratório executado localmente
-- Dados fictícios, sem uso de contas ou credenciais reais
-- Fuso horário dos registros: America/Sao_Paulo (UTC-03:00)
+> **Importante sobre o escopo:** esta execução foi feita com Python e um simulador HTTP local. Não executei Kali Linux, Medusa, Metasploitable 2, DVWA, FTP ou SMB. Portanto, os resultados abaixo são reais para o simulador deste projeto, mas não comprovam testes nesses serviços. O desafio da DIO permite adaptações; se a avaliação exigir especificamente Medusa/FTP/SMB/DVWA, será necessário complementar com uma execução nesse laboratório.
 
-O teste fica restrito ao computador local e não deve ser adaptado para alvos sem autorização.
+## Como executar
 
-## O que foi testado
+Requisito: Python 3.10 ou superior. Não precisa instalar bibliotecas externas.
 
-1. Tentativas de autenticação com uma lista pequena de senhas fictícias.
-2. Simulação de password spraying, usando uma senha de teste em diferentes contas fictícias.
-3. Verificação de um mecanismo de bloqueio após um número definido de falhas.
+Linux/macOS:
 
-## Resultados
+```bash
+python3 scripts/run_lab.py
+```
 
-Os resultados efetivos da execução estão nos arquivos da pasta `results/`:
+Windows:
 
-- `execution_report.txt`: resumo em texto.
-- `summary.json`: resumo estruturado.
-- `attempts.csv`: histórico de tentativas.
+```powershell
+py scripts/run_lab.py
+```
 
-Os horários são registrados com fuso horário explícito. Os números apresentados nesses arquivos correspondem somente ao simulador local.
+O programa inicia o servidor em uma porta local aleatória, executa os três cenários, valida os resultados esperados e atualiza os arquivos dentro de `results/`.
 
-## Estrutura
+## Data e horário da execução
+
+Os relatórios registram o horário local de São Paulo (`America/Sao_Paulo`, UTC−03:00) e o horário UTC. O arquivo `results/attempts.csv` também registra os dois horários em cada requisição. Assim, a diferença de três horas entre os campos é apenas a conversão de fuso, não uma divergência no relógio.
+
+## Resultado da última execução registrada
+
+| Teste | Resultado |
+|---|---|
+| Lista de senhas para a conta `ana` | A senha de laboratório foi aceita na 4ª tentativa |
+| Password spraying | Uma senha foi testada em quatro contas; `bruno` aceitou a senha fictícia |
+| Bloqueio | As respostas foram `401, 401, 423, 423`; a conta ficou bloqueada após três falhas |
+
+Os números podem ser conferidos em `results/attempts.csv`. O resumo está em `results/summary.json` e a saída em texto está em `results/execution_report.txt`. Ao rodar o script novamente, os arquivos são atualizados com a nova data e hora.
+
+## O que observei
+
+No primeiro cenário, a lista de teste continha a senha usada pela conta fictícia. Como não havia bloqueio nesse cenário, o script continuou até encontrar a combinação válida.
+
+No password spraying, a mesma senha foi testada uma vez em cada conta. Isso é diferente de testar muitas senhas em um único usuário. O resultado mostrou uma autenticação aceita entre as quatro contas criadas para o exercício.
+
+No último cenário, o simulador foi configurado para bloquear a conta depois de três tentativas erradas. Por isso, a terceira e a quarta requisições receberam HTTP `423`. O código `423` foi escolhido pelo exercício para representar o bloqueio; não significa que todo sistema real responda dessa forma.
+
+## Como reduzir esse risco
+
+- Usar senhas longas e diferentes em cada serviço.
+- Habilitar MFA, principalmente em contas administrativas e acessos remotos.
+- Aplicar limite de tentativas e atrasos progressivos.
+- Monitorar falhas repetidas e tentativas distribuídas entre várias contas.
+- Evitar mensagens de login que indiquem se o usuário existe.
+- Restringir serviços como FTP e SMB às redes que realmente precisam deles.
+- Preferir protocolos criptografados e manter sistemas atualizados.
+
+Um bloqueio muito rígido também pode ser usado para causar indisponibilidade de uma conta. Por isso, é importante definir um tempo de bloqueio e um processo seguro de recuperação.
+
+## Arquivos
 
 ```text
 .
+├── .gitignore
+├── LICENSE
 ├── README.md
-├── simulator/
-│   └── (código do simulador)
-├── wordlists/
-│   └── (listas fictícias de teste)
-└── results/
-    ├── execution_report.txt
-    ├── summary.json
-    └── attempts.csv
+├── docs/
+│   ├── achados-e-mitigacoes.md
+│   └── referencia-medusa.md
+├── results/
+│   ├── attempts.csv
+│   ├── execution_report.txt
+│   └── summary.json
+├── scripts/
+│   └── run_lab.py
+└── wordlists/
+    ├── bruteforce_candidates.txt
+    ├── spraying_candidate.txt
+    └── spraying_users.txt
 ```
 
-## Medidas de proteção discutidas
+As wordlists contêm apenas nomes e senhas fictícios usados pelo simulador. Não coloque credenciais reais neste repositório.
 
-- Aplicar política de senhas fortes e únicas.
-- Habilitar MFA sempre que possível.
-- Limitar a taxa de tentativas de autenticação.
-- Aplicar bloqueio temporário ou atraso progressivo após falhas.
-- Monitorar e registrar tentativas de login.
-- Evitar reutilização de senhas entre serviços.
-- Restringir serviços administrativos à rede necessária.
+## Limitações
 
-## Conclusão
+Este exercício não mede a segurança de um servidor FTP, SMB ou de uma aplicação DVWA. Também não testa o funcionamento do Medusa. O script foi feito para mostrar, de forma local e reproduzível, a lógica dos três cenários e o efeito de uma regra simples de bloqueio.
 
-A simulação demonstra, em um ambiente controlado, a importância de combinar senhas adequadas com controles contra tentativas repetidas. Também reforça que resultados obtidos em um simulador local não substituem testes específicos em FTP, SMB ou aplicações web reais de laboratório.
+Deixei em [`docs/referencia-medusa.md`](docs/referencia-medusa.md) algumas anotações para uma possível continuação do laboratório com Kali e Medusa. Os comandos desse arquivo são referências e não fazem parte dos resultados registrados.
 
-## Referências
+## Referências consultadas
 
-- [Medusa - documentação](http://www.foofus.net/jmk/medusa/medusa.html)
-- [Kali Linux](https://www.kali.org/)
-- [DVWA](https://github.com/digininja/DVWA)
-- [Nmap](https://nmap.org/book/)
+- [Kali Linux — Medusa](https://www.kali.org/tools/medusa/)
+- [Medusa — documentação](https://jmk-foofus.github.io/medusa/medusa.html)
+- [DVWA — projeto oficial](https://github.com/digininja/DVWA)
+- [Rapid7 — Metasploitable 2](https://docs.rapid7.com/metasploit/metasploitable-2/)
+- [OWASP — Authentication Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html)
