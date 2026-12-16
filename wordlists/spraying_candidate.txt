@@ -1,0 +1,2 @@
+# Senha ficticia usada somente no simulador local
+RedeDemo!2026
